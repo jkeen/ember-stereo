@@ -2,13 +2,13 @@
   "main": {
     "path": "versions/main",
     "name": "main",
-    "sha": "c59e49bf41fd9d42081ae5ab5fc9e3dee1c7c403",
+    "sha": "02c7a6ed9b3e95ae16e8b2b3bed68323f3373fff",
     "tag": null
   },
   "-latest": {
     "path": "",
     "name": "Latest",
-    "sha": "c59e49bf41fd9d42081ae5ab5fc9e3dee1c7c403",
+    "sha": "02c7a6ed9b3e95ae16e8b2b3bed68323f3373fff",
     "tag": null
   },
   "v2.0": {
