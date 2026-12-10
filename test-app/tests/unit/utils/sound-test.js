@@ -520,8 +520,15 @@ module('Unit | Utility | sound', function (hooks) {
     await service.load(freshUrl);
     await settled();
 
-    assert.strictEqual(service.findSound(freshUrl), sound, 'still one Sound for the url');
-    assert.true(sound.connection.url.endsWith('access_token=fresh'), 'it loaded the fresh url');
+    assert.strictEqual(
+      service.findSound(freshUrl),
+      sound,
+      'still one Sound for the url',
+    );
+    assert.true(
+      sound.connection.url.endsWith('access_token=fresh'),
+      'it loaded the fresh url',
+    );
   });
 
   test('a sound looked up before it loads takes the url it is finally loaded with', async function (assert) {
@@ -535,8 +542,15 @@ module('Unit | Utility | sound', function (hooks) {
     await service.load(freshUrl);
     await settled();
 
-    assert.strictEqual(service.findSound(freshUrl), sound, 'still one Sound for the url');
-    assert.true(sound.connection.url.endsWith('access_token=fresh'), 'it loaded the fresh url');
+    assert.strictEqual(
+      service.findSound(freshUrl),
+      sound,
+      'still one Sound for the url',
+    );
+    assert.true(
+      sound.connection.url.endsWith('access_token=fresh'),
+      'it loaded the fresh url',
+    );
   });
 
   test('a sound whose connection has died mid-play takes the url it is played with next', async function (assert) {
@@ -552,8 +566,15 @@ module('Unit | Utility | sound', function (hooks) {
     await service.play(freshUrl);
     await settled();
 
-    assert.strictEqual(service.findSound(freshUrl), sound, 'still one Sound for the url');
-    assert.true(sound.connection.url.endsWith('access_token=fresh'), 'it loaded the fresh url');
+    assert.strictEqual(
+      service.findSound(freshUrl),
+      sound,
+      'still one Sound for the url',
+    );
+    assert.true(
+      sound.connection.url.endsWith('access_token=fresh'),
+      'it loaded the fresh url',
+    );
   });
 
   test('removing a sound mid-load cancels the load instead of resurrecting it', async function (assert) {
