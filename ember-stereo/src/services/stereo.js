@@ -433,6 +433,9 @@ export default class Stereo extends Service.extend(EmberEvented) {
 
     // Key off the raw identifier so a helper watching the same promise gets the same Sound.
     let sound = this.findSound(urlsOrPromise);
+    if (!(urlsOrPromise instanceof Sound) && typeof urlsOrPromise?.then !== 'function') {
+      sound.adoptIdentifier(urlsOrPromise);
+    }
 
     let urlsToTry = await sound.resolveUrls();
     sound = this._collapseOntoOwner(sound, urlsToTry);
@@ -576,6 +579,7 @@ export default class Stereo extends Service.extend(EmberEvented) {
       let previouslyPlayingSound = this.isPlaying ? this.currentSound : false;
       if (
         previouslyPlayingSound &&
+        !previouslyPlayingSound.isErrored &&
         previouslyPlayingSound === this.findSound(urlsOrPromise)
       ) {
         return {

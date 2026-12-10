@@ -505,6 +505,57 @@ module('Unit | Utility | sound', function (hooks) {
     assert.false(service.sounds.includes(sound), 'gone from the loaded list');
   });
 
+  test('loading a removed sound again uses the newest url it was given, so a refreshed token in the query is not lost', async function (assert) {
+    const service = this.owner
+      .lookup('service:stereo')
+      .loadConnections(['NativeAudio']);
+    let expiredUrl = '/good/2500/tokened.mp3?access_token=expired';
+    let freshUrl = '/good/2500/tokened.mp3?access_token=fresh';
+
+    await service.load(expiredUrl);
+    let sound = service.findSound(expiredUrl);
+    service.removeSound(expiredUrl);
+    await settled();
+
+    await service.load(freshUrl);
+    await settled();
+
+    assert.strictEqual(service.findSound(freshUrl), sound, 'still one Sound for the url');
+    assert.true(sound.connection.url.endsWith('access_token=fresh'), 'it loaded the fresh url');
+  });
+
+  test('a sound looked up before it loads takes the url it is finally loaded with', async function (assert) {
+    const service = this.owner
+      .lookup('service:stereo')
+      .loadConnections(['NativeAudio']);
+    let renderedUrl = '/good/2500/looked-up.mp3?access_token=expired';
+    let freshUrl = '/good/2500/looked-up.mp3?access_token=fresh';
+
+    let sound = service.findSound(renderedUrl);
+    await service.load(freshUrl);
+    await settled();
+
+    assert.strictEqual(service.findSound(freshUrl), sound, 'still one Sound for the url');
+    assert.true(sound.connection.url.endsWith('access_token=fresh'), 'it loaded the fresh url');
+  });
+
+  test('a sound whose connection has died mid-play takes the url it is played with next', async function (assert) {
+    const service = this.owner
+      .lookup('service:stereo')
+      .loadConnections(['NativeAudio']);
+    let expiredUrl = '/good/2500/died.mp3?access_token=expired';
+    let freshUrl = '/good/2500/died.mp3?access_token=fresh';
+
+    let { sound } = await service.play(expiredUrl);
+    sound.connection.isErrored = true;
+
+    await service.play(freshUrl);
+    await settled();
+
+    assert.strictEqual(service.findSound(freshUrl), sound, 'still one Sound for the url');
+    assert.true(sound.connection.url.endsWith('access_token=fresh'), 'it loaded the fresh url');
+  });
+
   test('removing a sound mid-load cancels the load instead of resurrecting it', async function (assert) {
     const service = this.owner
       .lookup('service:stereo')

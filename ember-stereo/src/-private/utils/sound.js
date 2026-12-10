@@ -323,6 +323,17 @@ export default class Sound extends Evented {
     return this.loadTask.perform(loadOptions);
   }
 
+  // A url can carry a short-lived token in its query, so a sound loading again takes the newest url it was given.
+  adoptIdentifier(identifier) {
+    let isConnected = this.connection && !this.connection.isErrored;
+    if (isConnected || isSameAudio(this._identifier, identifier, { exact: true })) {
+      return;
+    }
+    this._identifier = identifier;
+    this._urlsPromise = null;
+    this.strategies = null;
+  }
+
   resolveUrls() {
     this._urlsPromise ??= resolveUrls(this._identifier).catch((error) => {
       this._urlsPromise = null;
